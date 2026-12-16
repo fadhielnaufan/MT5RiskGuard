@@ -1,0 +1,25 @@
+name: Build MT5RiskGuard Dylib
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile arm64 iOS dylib
+        run: |
+          make
+          file build/MT5RiskGuard.dylib
+          otool -L build/MT5RiskGuard.dylib
+
+      - name: Upload MT5RiskGuard.dylib artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MT5RiskGuard-dylib
+          path: build/MT5RiskGuard.dylib
+          retention-days: 30
