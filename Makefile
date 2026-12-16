@@ -15,6 +15,7 @@ LDFLAGS = -dynamiclib \
           -install_name @rpath/$(TARGET_NAME).dylib \
           -framework Foundation \
           -framework UIKit \
+          -framework CoreGraphics \
           -framework QuartzCore
 
 all: build/$(TARGET_NAME).dylib
