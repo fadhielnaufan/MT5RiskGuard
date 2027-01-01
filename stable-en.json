@@ -9,7 +9,7 @@
    "author": "MT5 Risk Guard Lab",
    "description": "Checks process and candidate MT5 classes. Does not block orders.",
    "section": "Apps",
-   "app": "net.metaquotes.metatrader5",
+   "app": "net.metaquotes.MetaTrader5Terminal",
    "prefs": [
     {
      "kind": "note",
