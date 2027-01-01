@@ -1,21 +1,22 @@
 {
-  "name": "MT5 Risk Guard Lab",
-  "description": "Diagnostic build only - no active trading protection",
-  "packages": [
+ "name": "MT5 Risk Guard Lab",
+ "description": "Diagnostic build only - no active trading protection",
+ "packages": [
+  {
+   "id": "com.mt5riskguard.diagnostic",
+   "name": "MT5 Risk Guard Diagnostic",
+   "version": "0.2.0",
+   "author": "MT5 Risk Guard Lab",
+   "description": "Checks process and candidate MT5 classes. Does not block orders.",
+   "section": "Apps",
+   "app": "net.metaquotes.metatrader5",
+   "prefs": [
     {
-      "id": "com.mt5riskguard.diagnostic",
-      "name": "MT5 Risk Guard Diagnostic",
-      "version": "0.1.0",
-      "author": "MT5 Risk Guard Lab",
-      "section": "Utilities",
-      "description": "Checks process and candidate MT5 classes. Does not block orders.",
-      "prefs": [
-        {
-          "kind": "note",
-          "title": "Diagnostic only. No trading protection active."
-        }
-      ],
-      "script": "// MT5 Risk Guard 0.1.0 - diagnostic only, no order hooks.\n(function () {\n  const report = s => log('[MT5RG] '+s);\n  try {\n    const bundle = String(cls('NSBundle').mainBundle().bundleIdentifier());\n    report('Process bundle: '+bundle);\n    if (!/metatrader|metaquotes/i.test(bundle)) { report('Not MT5; stopped'); return; }\n    for (const name of ['CViewTrade','CTradeRequestController','_TtC19MetaTrader5Terminal22TradeRequestController']) {\n      try { report(name+': '+(cls(name) ? 'found' : 'not found')); }\n      catch (_) { report(name+': unavailable'); }\n    }\n    report('Diagnostic only. No trading protection active.');\n  } catch (e) { report('Diagnostic error: '+e); }\n})();\n"
+     "kind": "note",
+     "title": "Diagnostic only. No trading protection active."
     }
-  ]
+   ],
+   "script": "// MT5 Risk Guard 0.2.0 - diagnostic only, no order hooks.\n(function () {\n  const report = s => log('[MT5RG] '+s);\n  try {\n    const bundle = String(cls('NSBundle').mainBundle().bundleIdentifier());\n    report('Process bundle: '+bundle);\n    if (!/metatrader|metaquotes/i.test(bundle)) { report('Not MT5; stopped'); return; }\n    for (const name of ['CViewTrade','CTradeRequestController','_TtC19MetaTrader5Terminal22TradeRequestController']) {\n      try { report(name+': '+(cls(name) ? 'found' : 'not found')); }\n      catch (_) { report(name+': unavailable'); }\n    }\n    report('MT5 injection confirmed. Diagnostic only. No trading protection active.');\n  } catch (e) { report('Diagnostic error: '+e); }\n})();\n"
+  }
+ ]
 }
